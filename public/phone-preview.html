@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CACTUS VISION · Mobile preview</title>
+<style>
+body{margin:0;background:#121412;color:white;font:14px monospace;text-align:center}
+label{display:block;padding:12px}
+select{background:#1d201c;color:#bcff50;border:1px solid #485140;padding:8px;font:inherit}
+iframe{display:block;margin:auto;max-width:100%;height:calc(100dvh - 72px);border:none;outline:1px solid #40453e;background:black}
+</style>
+<label>Phone width <select onchange="document.querySelector('iframe').width=this.value">
+<option value="320">320 px</option><option selected value="390">390 px</option><option value="430">430 px</option>
+</select></label>
+<iframe width="390" title="CACTUS VISION mobile site" src="/"></iframe>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "cactus-vision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CACTUS VISION — Intelligence at the Edge. Independent open-source AI, Computer Vision, and Edge Intelligence research lab.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hugeicons/core-free-icons": "^4.5.0",
+    "@hugeicons/react": "^1.1.11",
+    "@supabase/supabase-js": "^2.49.4",
+    "gsap": "^3.15.1",
+    "lenis": "^1.2.3",
+    "lucide-react": "^0.487.0",
+    "motion": "^12.43.0",
+    "next": "^16.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.3.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^16.0.0",
+    "tailwindcss": "^4.1.3",
+    "typescript": "^5.8.3"
+  }
+}
