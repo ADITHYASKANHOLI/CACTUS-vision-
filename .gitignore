@@ -7,27 +7,37 @@
 # testing
 /coverage
 
-# next.js
+# next.js & build artifacts
 /.next/
 /out/
-
-# production
 /build
+/dist
+.swc
 
 # misc
 .DS_Store
 *.pem
 
-# debug
+# debug logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
-# env files
-.env*
+# env files & private credentials / API keys
+.env
+.env.*
+.env.local
 !.env.example
+*.key
+*.secret
+*.credentials
+*service-account*.json
+*credentials*.json
 
-# local dev submission fallback
+# local dev contributor application data
+/data/
 /data/*.local.json
 
 # vercel
