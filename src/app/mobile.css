@@ -35,13 +35,6 @@
     font-size: clamp(26px,7.6vw,42px) !important;
     line-height: 1.08 !important;
   }
-  #home { min-height: calc(100svh - 99px); }
-  #home > div:first-child { font-size: 10px; letter-spacing: .06em; }
-  #home > div:last-child { display: flex; justify-content: space-between; }
-  #home > div:last-child > div:last-child { display:none; }
-  #home p { font-size: 15px; line-height: 1.5; color: #bdbfbc; }
-  #home p + div { gap: 4px; flex-direction: column; }
-  #home + section { padding: 20px 16px; }
   #sprout { padding-block: 24px; }
   #sprout > .grid { gap: 20px; }
   #sprout > .grid.grid-cols-2 { gap: 0; }
@@ -67,4 +60,9 @@
   dialog[open] { max-width: calc(100vw - 16px); max-height: 90dvh; overflow-y:auto; }
   footer { padding-bottom: max(24px,env(safe-area-inset-bottom)); }
   footer a { display:inline-flex; align-items:center; }
+}
+
+/* The product chapter bar is also the small-screen angle selector. */
+@media (width < 640px) {
+  #home .cv-pin > .cv-rail { display: flex; }
 }

@@ -132,9 +132,7 @@ export function Navbar() {
       }`}
     >
       <div
-        className={`mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-8 lg:px-12 transition-all duration-300 ${
-          scrolled ? "h-14 sm:h-[60px]" : "h-16 sm:h-[72px]"
-        }`}
+        className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-8 lg:px-12 h-16 sm:h-[72px]"
       >
         {/* Left: Official pixel cactus logo + CACTUS VISION wordmark */}
         <Link
@@ -171,7 +169,7 @@ export function Navbar() {
                 scrolled ? "opacity-75" : "opacity-100"
               }`}
             >
-              OBSIDIAN LAB
+              OPEN SOURCE LAB
             </span>
           </span>
         </Link>
@@ -199,7 +197,7 @@ export function Navbar() {
             gooeyness={0.5}
             wobble={0.5}
             hoverEffect={true}
-            color="#f5f5f5"
+            color="#b6ff35"
             activeTextColor="#030303"
             className="cactus-gooey-nav"
             onChange={handleNavigation}

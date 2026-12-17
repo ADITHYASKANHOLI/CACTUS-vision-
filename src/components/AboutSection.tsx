@@ -310,7 +310,7 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4 font-tech text-xs tracking-[0.2em] text-[#858585] uppercase">
-          <span>[ ABOUT // PHILOSOPHY ]</span>
+          <span>04 / About us</span>
           <span>INDEPENDENT OPEN-SOURCE RESEARCH LAB</span>
         </div>
 
@@ -341,7 +341,7 @@ export function AboutSection() {
                 scrollStart="top 95%"
                 scrollEnd="top 62%"
               >
-                WE BUILD VISION
+                We build vision
               </ScrollFloat>
               <ScrollFloat
                 containerClassName="!my-0 !text-left !overflow-visible"
@@ -352,7 +352,7 @@ export function AboutSection() {
                 scrollStart="top 95%"
                 scrollEnd="top 58%"
               >
-                FOR SMALL MACHINES.
+                for small machines.
               </ScrollFloat>
             </h2>
 
@@ -368,7 +368,7 @@ export function AboutSection() {
               containerClassName="!my-0"
               textClassName="!font-sans-body !text-base sm:!text-lg !font-normal !leading-relaxed text-[#F5F5F5]"
             >
-              CACTUS VISION is an independent open-source engineering initiative exploring how intelligent visual computing can operate reliably on affordable, compact, and low-power hardware.
+              CACTUS VISION is an open-source lab exploring what affordable cameras and small processors can see.
             </ScrollReveal>
 
             <ScrollReveal
@@ -383,7 +383,7 @@ export function AboutSection() {
               containerClassName="!my-0"
               textClassName="!font-sans-body !text-sm sm:!text-base !font-normal !leading-relaxed text-[#858585]"
             >
-              Instead of assuming abundant cloud GPUs and continuous bandwidth, we measure every DMA buffer, flash partition, and tensor dimension directly on microcontroller silicon.
+              We test on microcontrollers, measure how much memory each frame needs and publish the results alongside our code.
             </ScrollReveal>
 
             <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-[var(--border)] font-tech">

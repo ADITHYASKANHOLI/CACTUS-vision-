@@ -373,7 +373,7 @@ export function JoinTeamSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4 font-tech text-xs tracking-[0.2em] text-[#858585] uppercase">
-          <span>[ JOIN CACTUS VISION ]</span>
+          <span>06 / Join Cactus Vision</span>
           <span>STUDENTS · DEVELOPERS · HARDWARE BUILDERS</span>
         </div>
 
@@ -384,9 +384,9 @@ export function JoinTeamSection() {
               id={headingId}
               className="font-display text-fluid-display font-semibold tracking-[-0.03em] text-[#F5F5F5] uppercase"
             >
-              THE NEXT CONTRIBUTOR
+              Build with
               <br />
-              <span className="text-[#858585]">COULD BE YOU.</span>
+              <span className="text-[#858585]">our team.</span>
             </h2>
 
             <ScrollReveal
@@ -401,7 +401,7 @@ export function JoinTeamSection() {
               containerClassName="!my-0"
               textClassName="!font-sans-body !text-sm sm:!text-base !font-normal !leading-relaxed text-[#D4D4D4]"
             >
-              Whether you write bare-metal C for ESP32 DMA pipelines, quantize vision networks, design PCBs, or craft crisp technical interfaces—apply in three focused steps.
+              Help us build camera firmware, train compact models, design boards or write guides. Choose a role to get started.
             </ScrollReveal>
 
             <div className="border border-[var(--border)] bg-[#090909] p-4 font-tech text-xs space-y-2">

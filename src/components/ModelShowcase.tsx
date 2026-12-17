@@ -840,13 +840,13 @@ export function ModelShowcase({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4">
           <div>
             <div className="font-tech text-xs tracking-[0.2em] text-[#858585] uppercase">
-              [ MODEL REGISTRY ]
+              02 / Model registry
             </div>
             <h2
               id="models-heading"
               className="mt-2 font-display text-fluid-display font-semibold tracking-[-0.03em] text-[#F5F5F5] uppercase"
             >
-              VISION <span className="text-[#858585]">ARCHITECTURES.</span>
+              Vision <span className="text-[#858585]">models.</span>
             </h2>
           </div>
 
@@ -855,7 +855,7 @@ export function ModelShowcase({
             data-cursor-label="CATALOG"
             className="cursor-target green-underline font-tech text-xs tracking-[0.14em] text-[#858585] hover:text-[#F5F5F5] uppercase py-2"
           >
-            Full Registry &amp; Config ↗
+            Model details ↗
           </Link>
         </div>
 

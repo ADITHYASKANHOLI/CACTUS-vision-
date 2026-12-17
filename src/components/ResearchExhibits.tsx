@@ -503,14 +503,14 @@ export function ResearchExhibits() {
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border)] pb-6">
           <div>
             <div className="font-tech text-xs tracking-[0.2em] text-[#858585] uppercase">
-              [ LIVING RESEARCH EXHIBITS ]
+              03 / Interactive research
             </div>
             <h2
               id="research-heading"
               className="mt-2 font-display text-fluid-display font-semibold tracking-[-0.03em] text-[#F5F5F5] uppercase"
             >
               <DecryptedText
-                text="RESEARCH"
+                text="Research"
                 animateOn="view"
                 sequential={true}
                 speed={22}
@@ -519,7 +519,7 @@ export function ResearchExhibits() {
                 className="text-[#F5F5F5]"
                 encryptedClassName="text-[var(--accent)]"
               />{" "}
-              <span className="text-[#858585]">EXHIBITS.</span>
+              <span className="text-[#858585]">lab.</span>
             </h2>
           </div>
 
@@ -528,7 +528,7 @@ export function ResearchExhibits() {
             data-cursor-label="DOSSIER"
             className="cursor-target green-underline font-tech text-xs tracking-[0.14em] text-[#858585] hover:text-[#F5F5F5] uppercase py-2"
           >
-            Read Verified Trial Logs ↗
+            Read trial logs ↗
           </a>
         </div>
 

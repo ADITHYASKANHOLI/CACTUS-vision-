@@ -79,9 +79,7 @@ const TRACKED_SECTIONS: LabSectionId[] = [
 ];
 
 function sectionOffset() {
-  return window.matchMedia("(max-width: 639px)").matches
-    ? document.getElementById("site-header")?.offsetHeight ?? 100
-    : 72;
+  return document.getElementById("site-header")?.offsetHeight ?? 73;
 }
 
 function normalizeHashSection(hashId: string): LabSectionId {
@@ -126,13 +124,13 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // Boot intro once per session ONLY when entering homepage at top without a deep hash
+  // The device is immediately usable. Keep the boot animation available on request.
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const seen = sessionStorage.getItem("cactus_vision_boot_seen");
+    const showBoot = new URLSearchParams(window.location.search).get("boot") === "1";
     const hasHash = typeof window !== "undefined" && window.location.hash.length > 1;
     const id = requestAnimationFrame(() => {
-      if (mq.matches || seen || pathname !== "/" || hasHash) {
+      if (mq.matches || !showBoot || pathname !== "/" || hasHash) {
         setBootPhase("ready");
         setBootDone(true);
       } else {
@@ -281,48 +279,26 @@ export function LabProvider({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  // IntersectionObserver for active section on homepage
+  // Track the section crossing the reading line, including tall pinned sections.
   useEffect(() => {
     if (pathname !== "/") return;
-
-    const ratios = new Map<LabSectionId, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.id as LabSectionId;
-          if (TRACKED_SECTIONS.includes(id)) {
-            ratios.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
-          }
-        }
-        let best: LabSectionId | null = null;
-        let bestScore = 0;
-        for (const id of TRACKED_SECTIONS) {
-          const score = ratios.get(id) ?? 0;
-          if (score > bestScore) {
-            bestScore = score;
-            best = id;
-          }
-        }
-        if (best) setActiveSection(best);
-      },
-      {
-        rootMargin: "-20% 0px -36% 0px",
-        threshold: [0.05, 0.25, 0.55],
-      }
-    );
-
-    const attach = () => {
-      for (const id of TRACKED_SECTIONS) {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
-      }
+    const sections = ["home", "eye", "models", ...TRACKED_SECTIONS.filter(id => id !== "home")]
+      .map(id => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const cursor = window.innerHeight * 0.37;
+      const current = sections.filter(el => el.getBoundingClientRect().top <= cursor).pop();
+      setActiveSection(normalizeHashSection(current?.id ?? "home"));
     };
-    attach();
-    const timer = window.setTimeout(attach, 400);
-
+    const update = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      cancelAnimationFrame(raf);
     };
   }, [pathname]);
 

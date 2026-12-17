@@ -107,6 +107,7 @@ async function start(){
  angle=target.slice();draw(angle)
  if(gl.getError()!==gl.NO_ERROR){draw=null;return}
  photo.hidden=true;buttons[3].hidden=false;$('aside').textContent='↔   Drag to rotate'
+ if(location.hash==="#embed")parent.postMessage({type:"viewer-ready",live:true},location.origin)
  new ResizeObserver(request).observe(stage)
  stage.onpointerdown=e=>{drag=[e.clientX,e.clientY,...angle];stage.setPointerCapture(e.pointerId)}
  stage.onpointermove=e=>{
@@ -124,3 +125,24 @@ async function start(){
  canvas.onwebglcontextrestored=()=>{canvas.hidden=false;start()}
 }
 start().catch(console.error)
+
+// The homepage drives the same WebGL scene as the standalone viewer.
+if(location.hash==='#embed'){
+ const ready=()=>parent.postMessage({type:'viewer-ready',live:!!draw&&!canvas.hidden},location.origin)
+ window.addEventListener('message',e=>{
+   if(e.source!==parent||e.origin!==location.origin)return
+   const {type,value}=e.data||{}
+   if(type==='ping'){ready();return}
+   if(!Number.isFinite(value))return
+   if(type==='drag')target[1]+=value
+   else if(type==='turn'){
+     const i=value<1?0:1
+     const t=Math.min(1,Math.max(0,(value-i-.09)/.82))
+     const ease=t*t*(3-2*t)
+     target=views[i].map((v,k)=>v+(views[i+1][k]-v)*ease)
+     target[1]+=Math.round((angle[1]-target[1])/(2*Math.PI))*2*Math.PI
+   }
+   request()
+ })
+ canvas.addEventListener('webglcontextlost',ready)
+}

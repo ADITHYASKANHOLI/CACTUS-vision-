@@ -120,7 +120,7 @@ export function OpenSourceSection({ initialData }: { initialData?: GitHubRepoTel
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4 font-tech text-xs tracking-[0.2em] text-[#858585] uppercase">
-          <span>[ REPOSITORY &amp; RELEASE CENTRE ]</span>
+          <span>05 / Code and releases</span>
           <div className="flex items-center gap-3">
             <span className={statusBadge.color}>{statusBadge.label}</span>
             <button
@@ -157,9 +157,9 @@ export function OpenSourceSection({ initialData }: { initialData?: GitHubRepoTel
               id="open-source-heading"
               className="font-display text-fluid-display font-semibold tracking-[-0.03em] text-[#F5F5F5] uppercase"
             >
-              BUILT IN THE OPEN.
+              Built in the open.
               <br />
-              <span className="text-[#858585]">GROWN TOGETHER.</span>
+              <span className="text-[#858585]">Grown together.</span>
             </h2>
           </div>
 

@@ -104,7 +104,7 @@ export function HeroToModelsBridge() {
           p < 0.34
             ? "PHASE 01 // EYE DISPERSION"
             : p < 0.68
-              ? "PHASE 02 // NUMERICAL SPECIFICATION MATRIX"
+              ? "PHASE 02 // ON-DEVICE MEMORY"
               : "PHASE 03 // SPROUT EMERGENCE";
       }
       if (cardsRef.current) {
@@ -166,15 +166,13 @@ export function HeroToModelsBridge() {
         gsap.to(progress, {
           value: 1,
           ease: "none",
+          onUpdate: () => drawStage(progress.value),
           scrollTrigger: {
             trigger: triggerEl,
-            start: desktopMotion ? "top 80px" : "top 85%",
-            end: desktopMotion ? "+=68%" : "bottom 40%",
+            start: desktopMotion ? "top 60%" : "top 85%",
+            end: desktopMotion ? "bottom 24%" : "bottom 40%",
             scrub: 0.45,
-            pin: desktopMotion,
-            pinSpacing: true,
-            anticipatePin: 1,
-            onUpdate: () => drawStage(progress.value),
+
           },
         });
       }
@@ -193,7 +191,7 @@ export function HeroToModelsBridge() {
     <section
       ref={triggerRef}
       aria-label="Scroll transition from Living ASCII Eye to Model Registry"
-      className="relative z-10 border-b border-[var(--border)] bg-[var(--bg)] px-4 sm:px-8 lg:px-12 py-10 sm:py-14"
+      className="cv-bridge relative z-10 border-b border-[var(--border)] bg-[var(--bg)] px-4 sm:px-8 lg:px-12 py-10 sm:py-14"
     >
       <div className="mx-auto max-w-[1440px] border border-[var(--border)] bg-[var(--surface)]/80 p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 font-tech text-[10px] sm:text-[11px] tracking-[0.18em] uppercase">
@@ -201,7 +199,7 @@ export function HeroToModelsBridge() {
             PHASE 01 {"//"} EYE DISPERSION
           </span>
           <span className="text-[var(--titanium)]">
-            SCROLL-CHOREOGRAPHED MORPH · REVERSIBLE
+            SPROUT / ESP32-S3
           </span>
         </div>
 
@@ -218,7 +216,7 @@ export function HeroToModelsBridge() {
             <canvas
               ref={canvasRef}
               aria-hidden="true"
-              className="h-[180px] sm:h-[220px] w-full border border-[var(--border)] bg-[#030303]"
+              className="cv-particles h-[180px] sm:h-[220px] w-full border border-[var(--border)] bg-[#030303]"
             />
           </div>
 

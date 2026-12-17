@@ -6,7 +6,7 @@ import { AsciiEyeEngine, type EyeExternalState } from "@/lib/ascii-eye-engine";
 import { useLab } from "@/components/LabProvider";
 import { LabSpecularButton } from "@/components/LabSpecularButton";
 import DecryptedText from "@/components/DecryptedText";
-import SplitText from "@/components/SplitText";
+
 import { soundEngine } from "@/lib/audio";
 
 export function AsciiEyeHero() {
@@ -235,9 +235,13 @@ export function AsciiEyeHero() {
 
     const onScroll = () => {
       const heroH = Math.max(400, section.offsetHeight);
-      const frac = Math.max(0, Math.min(1, window.scrollY / (heroH * 0.85)));
+      const frac = Math.max(0, Math.min(1, (72 - section.getBoundingClientRect().top) / (heroH * 0.85)));
       extRef.current.scrollClosure = frac < 0.45 ? frac * 0.55 : Math.max(0, (1 - frac) * 0.25);
-      extRef.current.scrollDisperse = Math.max(0, (frac - 0.35) / 0.65);
+      extRef.current.scrollDisperse = reducedMotion ? 0 : Math.max(0, (frac - 0.35) / 0.65);
+      const entry = (window.innerHeight - section.getBoundingClientRect().top) / (window.innerHeight * .65);
+      if (!reducedMotion && entry < 1) {
+        extRef.current.scrollClosure = Math.max(0, 1 - Math.max(0,entry));
+      }
     };
     onScroll();
 
@@ -302,15 +306,15 @@ export function AsciiEyeHero() {
   return (
     <section
       ref={sectionRef}
-      id="home"
+      id="eye"
       aria-label="CACTUS VISION Interactive Observing Eye"
       className="relative z-20 flex min-h-[calc(100dvh-72px)] flex-col justify-between bg-[#030303] pt-3 sm:pt-5 pb-4 sm:pb-5 px-4 sm:px-8 lg:px-12 border-b border-white/[0.1]"
     >
       {/* Minimal Obsidian Telemetry Strip */}
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between font-tech text-fluid-label tracking-[0.18em] text-[#858585] uppercase">
-        <span>OPTIC_SPECIMEN {"//"} 00-GEN</span>
-        <span className="hidden md:inline">OBSIDIAN EDITION · PASSIVE TRACKING</span>
-        <span>REV 2026.12</span>
+        <span>01 / Interactive eye</span>
+        <span className="hidden md:inline">ASCII FIELD</span>
+        <span>LIVE INPUT</span>
       </div>
 
       {/* Central Eye + SplitText Typography carefully balanced inside 100dvh */}
@@ -351,31 +355,9 @@ export function AsciiEyeHero() {
             />
           </div>
 
-          {bootDone ? (
-            <SplitText
-              text={BRAND.tagline}
-              tag="h1"
-              splitType="words"
-              trigger="load"
-              delay={90}
-              duration={0.95}
-              ease="expo.out"
-              from={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-              to={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              className="mt-1.5 font-display text-fluid-hero font-semibold text-[#F5F5F5] uppercase"
-            />
-          ) : (
-            <h1 className="mt-1.5 font-display text-fluid-hero font-semibold text-[#F5F5F5] uppercase opacity-0">
-              {BRAND.tagline}
-            </h1>
-          )}
-
-          <p className="mt-2 max-w-2xl font-sans-body text-fluid-body text-[#858585]">
-            {BRAND.summary}{" "}
-            <span className="text-[#D4D4D4]">{BRAND.secondaryTagline}</span>
-          </p>
-
-          <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-5">
+          <h2 className="cv-eye-heading">Intelligence at <em>the edge.</em></h2>
+          <p>Move your pointer to guide the eye. Click or tap to scatter the characters.</p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
             <LabSpecularButton onClick={() => scrollToSection("models")}>
               Explore Models ↗
             </LabSpecularButton>

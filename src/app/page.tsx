@@ -17,10 +17,10 @@ export default async function HomePage() {
 
   return (
     <>
+      <HandheldAd />
       <AsciiEyeHero />
       <HeroToModelsBridge />
       <ModelShowcase initialGithub={githubTelemetry} />
-      <HandheldAd />
       <ResearchExhibits />
       <TechStackSection />
       <AboutSection />

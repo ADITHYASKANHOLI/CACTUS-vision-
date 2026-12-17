@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./mobile.css";
+import "./flow.css";
 import { BRAND } from "@/config/brand";
 import { LabProvider } from "@/components/LabProvider";
 import { LabBackground } from "@/components/LabBackground";
@@ -120,7 +121,7 @@ export default function RootLayout({
             padding={6}
             dotSize={3}
             blendMode="normal"
-            showLabel={true}
+            showLabel={false}
             clickEffect={true}
           />
           <BootSequence />
