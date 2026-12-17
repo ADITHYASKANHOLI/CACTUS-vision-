@@ -1,3 +1,4 @@
+import { HandheldAd } from "@/components/HandheldAd";
 import React from "react";
 import { fetchGitHubTelemetry } from "@/lib/github";
 import { AsciiEyeHero } from "@/components/AsciiEyeHero";
@@ -19,6 +20,7 @@ export default async function HomePage() {
       <AsciiEyeHero />
       <HeroToModelsBridge />
       <ModelShowcase initialGithub={githubTelemetry} />
+      <HandheldAd />
       <ResearchExhibits />
       <TechStackSection />
       <AboutSection />

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CACTUS VISION • Handheld concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070807;color:#f6f6ef;font-family:Arial,Helvetica,sans-serif}
+main{position:relative;isolation:isolate;display:grid;grid-template-columns:43% 57%;align-items:center;max-width:1480px;margin:auto;min-height:100svh;padding:3% 5%;overflow:hidden}
+main:before{position:absolute;inset:0;content:"";z-index:-1;background:radial-gradient(ellipse 40% 62% at 72% 46%,#343a29 0%,#161a12 50%,transparent 100%)}
+article{padding-left:4%}.kicker,small,button,aside{font:500 12px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+.kicker{color:#c5f657;display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:9px;height:9px;background:#c5f657;box-shadow:0 0 14px #a6d93577}
+h1{font-size:clamp(44px,6.1vw,94px);letter-spacing:-.068em;line-height:.96;margin:26px 0 20px}em{font-style:normal;color:#c5f657}
+p{max-width:380px;color:#bec2b8;font-size:clamp(16px,1.4vw,21px);line-height:1.5;letter-spacing:-.016em}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:32px}
+button{background:#11140f;color:#ddd;border:1px solid #42453c;padding:0 16px;min-height:45px;cursor:pointer;border-radius:4px}
+button:hover{border-color:#c5f657}button[aria-pressed=true]{color:#101209;background:#c5f657;border-color:#c5f657}
+figure{position:relative;margin:auto;width:min(100%,80svh);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-5px}
+figure:active{cursor:grabbing}img,canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+figure:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#b3c99640 .8px,transparent 1px) 0 0/17px 17px;mask-image:radial-gradient(ellipse,#000 30%,transparent 74%)}
+figure:after{content:"";position:absolute;bottom:1%;left:20%;width:60%;height:5%;background:#000;filter:blur(14px);border-radius:50%;z-index:-1}
+aside{text-align:center;color:#bfc3b5;font-size:11px;margin-top:10px}small{display:block;color:#a3aa98;font-size:11px;margin-top:16px}
+@media(max-width:740px){
+ main{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:26px 12px;gap:0}
+ main:before{background:radial-gradient(ellipse 70% 42% at 50% 54%,#303726,#070807)}
+ article{display:contents}.kicker{order:0;font-size:10px}h1{order:1;font-size:clamp(38px,10vw,55px);margin:14px 0 8px}h1 br{display:none}
+ p{order:2;font-size:15px;max-width:350px;margin:5px auto}
+ section{order:3;width:min(100%,420px)}figure{width:100%}nav{order:4;margin:18px auto 0;justify-content:center}small{order:5;font-size:10px}
+ button{padding:0 10px;font-size:11px}aside{margin-top:2px}
+}
+</style>
+<main>
+<article>
+<div class="kicker">Cactus Vision &nbsp; / &nbsp; Handheld concept</div>
+<h1>Two sides.<br> <em>One smile.</em></h1>
+<p>A friendly face on the front. A camera on the back. Meet the CACTUS VISION handheld.</p>
+<nav aria-label="Product angles">
+<button aria-pressed="true">Front</button><button aria-pressed="false">Camera</button><button aria-pressed="false">Base</button><button hidden aria-pressed="false">Spin</button>
+</nav>
+<small id="note" aria-live="polite">01 &nbsp; / &nbsp; Display and controls</small>
+</article>
+<section>
+<figure aria-label="Rotate the handheld with arrow keys or drag" tabindex="0">
+<img src="front.webp" alt="Lime green handheld with orange grips and a smiling display">
+<canvas aria-hidden="true"></canvas>
+</figure>
+<aside>Choose a view</aside>
+</section>
+</main>
+<script type="module" src="viewer.mjs"></script>
+</html>
